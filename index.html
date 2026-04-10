@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleekFolio - Advanced Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#22c55e', // green-500
+                        secondary: '#10b981', // emerald-500
+                        dark: '#030712', // gray-950
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            'from': { boxShadow: '0 0 10px #22c55e, 0 0 20px #22c55e' },
+                            'to': { boxShadow: '0 0 20px #10b981, 0 0 30px #10b981' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #22c55e, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; 
+        }
+
+        /* Reveal Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form Inputs */
+        input:focus ~ label, input:not(:placeholder-shown) ~ label,
+        textarea:focus ~ label, textarea:not(:placeholder-shown) ~ label {
+            transform: translateY(-24px) scale(0.85);
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-primary selection:text-white">
+
+    <!-- Background Animated Blobs -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-green-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter">
+                        <span class="gradient-text">Dev</span>Folio.
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-primary transition-colors text-sm uppercase tracking-widest font-semibold">Home</a>
+                        <a href="#about" class="hover:text-primary transition-colors text-sm uppercase tracking-widest font-semibold">About</a>
+                        <a href="#projects" class="hover:text-primary transition-colors text-sm uppercase tracking-widest font-semibold">Projects</a>
+                        <a href="#contact" class="hover:text-primary transition-colors text-sm uppercase tracking-widest font-semibold">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Text Content -->
+            <div class="space-y-6 text-center md:text-left reveal">
+                <p class="text-secondary font-semibold tracking-widest uppercase text-sm">Welcome to my universe</p>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                    Hi, I'm Anjali <br>
+                    <span class="text-3xl md:text-4xl text-gray-300 block my-4 font-semibold">Currently pursuing B.Tech</span>
+                    <span class="gradient-text" id="typewriter"></span><span class="animate-pulse">|</span>
+                </h1>
+                <p class="text-gray-400 max-w-lg mx-auto md:mx-0 text-lg">
+                    I craft high-performance, beautiful web applications with modern technologies. Let's build something extraordinary together.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+                    <a href="#projects" class="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all transform hover:-translate-y-1">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-full glass-panel hover:bg-white/10 transition-all font-bold tracking-wide">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+            <!-- Image/Visual Content -->
+            <div class="relative flex justify-center items-center reveal animate-float hidden md:flex">
+                <div class="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full glass-panel flex items-center justify-center animate-glow overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Programming Avatar" class="w-full h-full object-cover mix-blend-overlay opacity-80" />
+                    <div class="absolute inset-0 bg-gradient-to-tr from-dark/80 to-transparent"></div>
+                    <code class="absolute bottom-10 left-10 text-primary opacity-80 text-sm font-mono">&lt;coder /&gt;</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">
+                About <span class="gradient-text">Me</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="glass-panel p-8 rounded-3xl reveal">
+                    <p class="text-gray-300 leading-relaxed text-lg mb-6">
+                        I am a passionate developer with a deep interest in building modern web experiences. My journey started with curiosity, and now I specialize in transforming complex problems into elegant, intuitive interfaces.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                        I believe in the power of continuous learning and always strive to stay at the forefront of modern technologies, ensuring performance and aesthetics go hand in hand.
+                    </p>
+                </div>
+
+                <!-- Skills -->
+                <div class="space-y-6 reveal">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-gray-200">HTML & CSS</span>
+                            <span class="text-primary">95%</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-gray-200">Tailwind CSS</span>
+                            <span class="text-primary">90%</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-gray-200">JavaScript / React</span>
+                            <span class="text-primary">85%</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold text-gray-200">UI/UX Design</span>
+                            <span class="text-primary">80%</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-4 bg-white/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">
+                Featured <span class="gradient-text">Projects</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-panel reveal hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Data Dashboard</h3>
+                        <p class="text-gray-400 mb-4">A sleek, dark-themed analytics dashboard built with modern JS tools.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/20 text-primary">Tailwind</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-secondary/20 text-secondary">ChartJS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-panel reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 100ms;">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">E-Commerce App</h3>
+                        <p class="text-gray-400 mb-4">Fully functional frontend for a modern clothing brand store.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/20 text-primary">HTML</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-secondary/20 text-secondary">CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="group relative rounded-3xl overflow-hidden glass-panel reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 200ms;">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Portfolio Generator</h3>
+                        <p class="text-gray-400 mb-4">A tool to quickly scaffold stunning developer portfolios.</p>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/20 text-primary">JavaScript</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-secondary/20 text-secondary">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 overflow-hidden relative">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="glass-panel p-10 md:p-16 rounded-[3rem] reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+                    Let's <span class="gradient-text">Connect</span>
+                </h2>
+                <p class="text-center text-gray-400 mb-12">Have a project in mind? Drop me a message below.</p>
+
+                <form class="space-y-8">
+                    <div class="relative">
+                        <input type="text" id="name" placeholder=" " class="w-full bg-transparent border-b-2 border-gray-700 py-3 text-white focus:outline-none focus:border-primary transition-colors peer">
+                        <label for="name" class="absolute left-0 top-3 text-gray-500 cursor-text peer-focus:text-xs peer-focus:-top-4 peer-focus:text-primary transition-all duration-300">Your Name</label>
+                    </div>
+                    <div class="relative">
+                        <input type="email" id="email" placeholder=" " class="w-full bg-transparent border-b-2 border-gray-700 py-3 text-white focus:outline-none focus:border-primary transition-colors peer">
+                        <label for="email" class="absolute left-0 top-3 text-gray-500 cursor-text peer-focus:text-xs peer-focus:-top-4 peer-focus:text-primary transition-all duration-300">Your Email</label>
+                    </div>
+                    <div class="relative">
+                        <textarea id="message" rows="4" placeholder=" " class="w-full bg-transparent border-b-2 border-gray-700 py-3 text-white focus:outline-none focus:border-primary transition-colors peer resize-none"></textarea>
+                        <label for="message" class="absolute left-0 top-3 text-gray-500 cursor-text peer-focus:text-xs peer-focus:-top-4 peer-focus:text-primary transition-all duration-300">Your Message</label>
+                    </div>
+                    <div class="text-center">
+                        <button type="button" class="px-12 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold tracking-wide hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] transition-all transform hover:-translate-y-1">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10 text-center text-gray-500 text-sm glass-panel drop-shadow-none">
+        <p>&copy; 2026 SleekFolio. Designed with passion.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Typing Effect
+        const texts = ["A Web Developer.", "A UI/UX Designer.", "A Creative Thinker."];
+        let count = 0;
+        let index = 0;
+        let currentText = '';
+        let letter = '';
+        let isDeleting = false;
+
+        (function type() {
+            if (count === texts.length) {
+                count = 0;
+            }
+            currentText = texts[count];
+
+            if (isDeleting) {
+                letter = currentText.slice(0, --index);
+            } else {
+                letter = currentText.slice(0, ++index);
+            }
+
+            document.getElementById('typewriter').textContent = letter;
+
+            let typeSpeed = isDeleting ? 50 : 150;
+
+            if (!isDeleting && letter.length === currentText.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && letter.length === 0) {
+                isDeleting = false;
+                count++;
+                typeSpeed = 500; // Pause before new word
+            }
+
+            setTimeout(type, typeSpeed);
+        }());
+
+        // 2. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // 3. Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-dark/80');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-dark/80');
+            }
+        });
+    </script>
+</body>
+</html>
